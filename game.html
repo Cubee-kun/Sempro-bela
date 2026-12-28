@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Petualangan Menuju Sempro — Bela Amelia Nuralfiani</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,141 +14,147 @@
   <!-- VIEW 1: 2D PLATFORMER GAME -->
   <div class="game-view" id="game-view">
     <main class="game-shell">
+      <!-- TOP HUD (overlays stage on desktop & landscape, sits above stage on mobile portrait) -->
+      <div class="hud hidden" id="hud">
+        <div class="hud-quest">
+          <div class="hud-quest-title" id="hud-quest-title">Quest 1: Mencari Judul & ACC</div>
+          <div class="hud-quest-obj" id="hud-quest-obj">Kumpulkan Ide Judul & buka Peti Kenangan 1</div>
+        </div>
+
+        <div class="hud-journey" id="hud-journey" title="Klik nomor untuk loncat ke babak">
+          <button class="journey-dot active" data-zone="1" title="Quest 1: Cari Judul">1</button>
+          <button class="journey-dot" data-zone="2" title="Quest 2: Bab 1-3">2</button>
+          <button class="journey-dot" data-zone="3" title="Quest 3: Revisi">3</button>
+          <button class="journey-dot" data-zone="4" title="Quest 4: H-1 Sempro">4</button>
+          <button class="journey-dot" data-zone="5" title="Quest 5: Hari H Sempro!">🎓</button>
+        </div>
+
+        <div class="hud-actions">
+          <div class="hud-pill" id="hud-score">⭐ 0</div>
+          <button class="hud-pill" id="btn-album" aria-label="Album Kenangan">📸 <span class="hud-label">Album </span>(<span id="hud-album-count">0</span>/5)</button>
+          <button class="hud-pill" id="btn-mute" aria-label="Musik"><span class="mute-icon">🔊</span><span class="hud-label"> Musik</span></button>
+        </div>
+      </div>
+
       <div class="game-stage">
         <canvas id="game-canvas" width="960" height="540"></canvas>
-
-        <!-- TOP HUD -->
-        <div class="hud hidden" id="hud">
-          <div class="hud-quest">
-            <div class="hud-quest-title" id="hud-quest-title">Quest 1: Mencari Judul & ACC</div>
-            <div class="hud-quest-obj" id="hud-quest-obj">Kumpulkan Ide Judul & buka Peti Kenangan 1</div>
-          </div>
-
-          <div class="hud-journey" id="hud-journey" title="Klik nomor untuk loncat ke babak">
-            <button class="journey-dot active" data-zone="1" title="Quest 1: Cari Judul">1</button>
-            <button class="journey-dot" data-zone="2" title="Quest 2: Bab 1-3">2</button>
-            <button class="journey-dot" data-zone="3" title="Quest 3: Revisi">3</button>
-            <button class="journey-dot" data-zone="4" title="Quest 4: H-1 Sempro">4</button>
-            <button class="journey-dot" data-zone="5" title="Quest 5: Hari H Sempro!">🎓</button>
-          </div>
-
-          <div class="hud-actions">
-            <div class="hud-pill" id="hud-score">⭐ 0</div>
-            <button class="hud-pill" id="btn-album">📸 Album (<span id="hud-album-count">0</span>/5)</button>
-            <button class="hud-pill" id="btn-mute">🔊 Musik</button>
-          </div>
-        </div>
-
-        <!-- START SCREEN OVERLAY -->
-        <div class="overlay" id="overlay-title">
-          <div class="title-card">
-            <div class="badge-ribbon">✨ Game 2D Spesial Sempro ✨</div>
-            <h1 id="title-heading">Petualangan Menuju Sempro</h1>
-            <div class="title-name-highlight" id="title-fullname">Untuk Bela Amelia Nuralfiani 💙</div>
-            <p class="title-desc">
-              Ayo temani Bela melewati perjalanan skripsian dari awal cari judul, begadang Bab 1–3, badai revisi, sampai akhirnya berdiri di panggung Sempro! Kumpulkan foto kenangan di setiap quest &amp; sentuh bendera Sempro untuk membuka halaman kejutan.
-            </p>
-            <div class="controls-chip">
-              <span>⬅ ➡ / A D : Jalan</span>
-              <span>Spasi / W / ⬆ : Lompat (Bisa 2x!)</span>
-              <span>🐾 Injak rintangan dari atas!</span>
-            </div>
-            <button class="btn btn-primary" id="btn-start">▶ Mulai Petualangan Bela</button>
-            <div>
-              <button class="setup-link-btn" id="btn-open-setup">⚙️ Preview Foto &amp; Lagu Sendiri</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- QUEST PHOTO UNLOCKED OVERLAY -->
-        <div class="overlay hidden" id="overlay-quest">
-          <div class="quest-modal">
-            <div class="polaroid-frame">
-              <div class="polaroid-photo-wrap">
-                <img id="quest-photo-img" alt="Foto Kenangan Quest" />
-              </div>
-              <div class="polaroid-caption" id="quest-photo-caption">Kenangan Quest</div>
-            </div>
-
-            <div class="quest-info-col">
-              <div class="quest-badge" id="quest-modal-badge">Quest Selesai! ✨</div>
-              <h2 id="quest-modal-title">Quest 1: Mencari Judul</h2>
-              <p id="quest-modal-msg">Catatan manis untuk Bela.</p>
-              <button class="btn btn-primary" id="btn-quest-continue">Lanjut Petualangan ➔</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- ALBUM KENANGAN OVERLAY -->
-        <div class="overlay hidden" id="overlay-album">
-          <div class="album-modal">
-            <div class="modal-header">
-              <h2>📸 Album Kenangan Perjalanan Skripsi Bela</h2>
-              <button class="icon-close" id="btn-close-album">✕</button>
-            </div>
-            <div class="album-grid" id="album-grid"></div>
-          </div>
-        </div>
-
-        <!-- SETUP / QUICK PREVIEW CUSTOMIZER OVERLAY -->
-        <div class="overlay hidden" id="overlay-setup">
-          <div class="setup-modal">
-            <div class="modal-header">
-              <h2>⚙️ Atur / Preview Foto &amp; Lagu</h2>
-              <button class="icon-close" id="btn-close-setup">✕</button>
-            </div>
-            <div class="setup-note">
-              <strong>Tips Permanen:</strong> Untuk menyimpan permanen, taruh foto di folder <code>assets/photos/</code> (<code>quest1.webp</code> – <code>quest5.webp</code> &amp; <code>final.webp</code>) dan lagu MP3 di <code>assets/music/bgm.mp3</code> &amp; <code>victory.mp3</code>.<br>
-              Atau pilih langsung di bawah ini untuk uji coba di browser sekarang!
-            </div>
-            <div class="setup-grid">
-              <div class="setup-field">
-                <label>🎵 Lagu Latar (MP3/WAV)</label>
-                <input type="file" accept="audio/*" id="upload-bgm" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Akhir (Selamat Sempro)</label>
-                <input type="file" accept="image/*" id="upload-final" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Quest 1 (Cari Judul)</label>
-                <input type="file" accept="image/*" data-quest-upload="0" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Quest 2 (Bab 1–3)</label>
-                <input type="file" accept="image/*" data-quest-upload="1" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Quest 3 (Revisi)</label>
-                <input type="file" accept="image/*" data-quest-upload="2" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Quest 4 (H-1 Sempro)</label>
-                <input type="file" accept="image/*" data-quest-upload="3" />
-              </div>
-              <div class="setup-field">
-                <label>📸 Foto Quest 5 (Hari H Sempro)</label>
-                <input type="file" accept="image/*" data-quest-upload="4" />
-              </div>
-            </div>
-            <div style="text-align: right;">
-              <button class="btn btn-primary" id="btn-done-setup">Simpan &amp; Kembali</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- ON-SCREEN MOBILE CONTROLS -->
       <div class="touch-controls" id="touch-controls">
-        <div class="touch-group">
-          <button class="touch-btn" id="touch-left" aria-label="Kiri">◀</button>
-          <button class="touch-btn" id="touch-right" aria-label="Kanan">▶</button>
+        <div class="touch-group" id="touch-dpad">
+          <button class="touch-btn" id="touch-left" type="button" aria-label="Kiri">◀</button>
+          <button class="touch-btn" id="touch-right" type="button" aria-label="Kanan">▶</button>
         </div>
-        <button class="touch-btn jump-btn" id="touch-jump" aria-label="Lompat">LOMPAT ⬆</button>
+        <button class="touch-btn jump-btn" id="touch-jump" type="button" aria-label="Lompat">LOMPAT ⬆</button>
       </div>
     </main>
 
+    <!-- START SCREEN OVERLAY -->
+    <div class="overlay" id="overlay-title">
+      <div class="title-card">
+        <div class="badge-ribbon">✨ Game 2D Spesial Sempro ✨</div>
+        <h1 id="title-heading">Petualangan Menuju Sempro</h1>
+        <div class="title-name-highlight" id="title-fullname">Untuk Bela Amelia Nuralfiani 💙</div>
+        <p class="title-desc">
+          Ayo temani Bela melewati perjalanan skripsian dari awal cari judul, begadang Bab 1–3, badai revisi, sampai akhirnya berdiri di panggung Sempro! Kumpulkan foto kenangan di setiap quest &amp; sentuh bendera Sempro untuk membuka halaman kejutan.
+        </p>
+        <div class="controls-chip controls-desktop">
+          <span>⬅ ➡ / A D : Jalan</span>
+          <span>Spasi / W / ⬆ : Lompat (Bisa 2x!)</span>
+          <span>🐾 Injak rintangan dari atas!</span>
+        </div>
+        <div class="controls-chip controls-mobile">
+          <span>◀ ▶ : Jalan (Bisa geser jempol)</span>
+          <span>LOMPAT ⬆ : Lompat (Bisa 2x!)</span>
+          <span>🐾 Injak rintangan dari atas!</span>
+        </div>
+        <button class="btn btn-primary" id="btn-start">▶ Mulai Petualangan Bela</button>
+        <div>
+          <button class="setup-link-btn" id="btn-open-setup">⚙️ Preview Foto &amp; Lagu Sendiri</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUEST PHOTO UNLOCKED OVERLAY -->
+    <div class="overlay hidden" id="overlay-quest">
+      <div class="quest-modal">
+        <div class="polaroid-frame">
+          <div class="polaroid-photo-wrap">
+            <img id="quest-photo-img" alt="Foto Kenangan Quest" />
+          </div>
+          <div class="polaroid-caption" id="quest-photo-caption">Kenangan Quest</div>
+        </div>
+
+        <div class="quest-info-col">
+          <div class="quest-badge" id="quest-modal-badge">Quest Selesai! ✨</div>
+          <h2 id="quest-modal-title">Quest 1: Mencari Judul</h2>
+          <p id="quest-modal-msg">Catatan manis untuk Bela.</p>
+          <button class="btn btn-primary" id="btn-quest-continue">Lanjut Petualangan ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALBUM KENANGAN OVERLAY -->
+    <div class="overlay hidden" id="overlay-album">
+      <div class="album-modal">
+        <div class="modal-header">
+          <h2>📸 Album Kenangan Perjalanan Skripsi Bela</h2>
+          <button class="icon-close" id="btn-close-album" aria-label="Tutup">✕</button>
+        </div>
+        <div class="album-grid" id="album-grid"></div>
+      </div>
+    </div>
+
+    <!-- SETUP / QUICK PREVIEW CUSTOMIZER OVERLAY -->
+    <div class="overlay hidden" id="overlay-setup">
+      <div class="setup-modal">
+        <div class="modal-header">
+          <h2>⚙️ Atur / Preview Foto &amp; Lagu</h2>
+          <button class="icon-close" id="btn-close-setup" aria-label="Tutup">✕</button>
+        </div>
+        <div class="setup-note">
+          <strong>Tips Permanen:</strong> Untuk menyimpan permanen, taruh foto di folder <code>assets/photos/</code> (<code>quest1.webp</code> – <code>quest5.webp</code> &amp; <code>final.webp</code>) dan lagu MP3 di <code>assets/music/bgm.mp3</code> &amp; <code>victory.mp3</code>.<br>
+          Atau pilih langsung di bawah ini untuk uji coba di browser sekarang!
+        </div>
+        <div class="setup-grid">
+          <div class="setup-field">
+            <label>🎵 Lagu Latar (MP3/WAV)</label>
+            <input type="file" accept="audio/*" id="upload-bgm" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Akhir (Selamat Sempro)</label>
+            <input type="file" accept="image/*" id="upload-final" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Quest 1 (Cari Judul)</label>
+            <input type="file" accept="image/*" data-quest-upload="0" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Quest 2 (Bab 1–3)</label>
+            <input type="file" accept="image/*" data-quest-upload="1" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Quest 3 (Revisi)</label>
+            <input type="file" accept="image/*" data-quest-upload="2" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Quest 4 (H-1 Sempro)</label>
+            <input type="file" accept="image/*" data-quest-upload="3" />
+          </div>
+          <div class="setup-field">
+            <label>📸 Foto Quest 5 (Hari H Sempro)</label>
+            <input type="file" accept="image/*" data-quest-upload="4" />
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <button class="btn btn-primary" id="btn-done-setup">Simpan &amp; Kembali</button>
+        </div>
+      </div>
+    </div>
+
     <div class="footer-hint">
+      <div class="mobile-rotate-tip">💡 Putar HP ke mode landscape untuk layar game yang lebih lega</div>
       Dibuat spesial dengan penuh semangat &amp; rasa bangga untuk Bela Amelia Nuralfiani 💙 •
       <a href="index.html" style="color: #0284c7; text-decoration: underline;">← Kembali ke Halaman Awal</a>
     </div>
@@ -368,7 +374,7 @@
           gameView.classList.remove("closing");
           document.body.classList.add("ending-mode");
           endingPage.classList.remove("hidden");
-          window.scrollTo({ top: 0, behavior: "instant" });
+          window.scrollTo(0, 0);
           syncMuteButtons();
           spawnConfettiBurst();
         }, 420);
@@ -404,9 +410,10 @@
       }
 
       function syncMuteButtons() {
-        const label = audio.muted ? "🔇 Muted" : "🔊 Musik";
-        btnMute.textContent = label;
-        btnEndingMute.textContent = label;
+        const icon = audio.muted ? "🔇" : "🔊";
+        const label = audio.muted ? " Muted" : " Musik";
+        btnMute.innerHTML = `<span class="mute-icon">${icon}</span><span class="hud-label">${label}</span>`;
+        btnEndingMute.textContent = icon + label;
       }
 
       // Initialize Game Engine
@@ -426,9 +433,11 @@
           });
         },
         onQuestUnlock: (questIndex) => {
+          releaseAllTouchInputs();
           openQuestModal(questIndex);
         },
         onGameComplete: () => {
+          releaseAllTouchInputs();
           // Bela walked off the right edge -> close the game & show the full Next Page!
           openNextEndingPage();
         }
@@ -455,6 +464,7 @@
       });
 
       document.getElementById("btn-album").addEventListener("click", () => {
+        releaseAllTouchInputs();
         game.pause();
         renderAlbum();
         overlayAlbum.classList.remove("hidden");
@@ -571,19 +581,106 @@
         });
       });
 
-      // Mobile Touch Controls
-      function bindTouch(id, action) {
-        const el = document.getElementById(id);
-        const start = (e) => { e.preventDefault(); game.setVirtualInput(action, true); };
-        const end = (e) => { e.preventDefault(); game.setVirtualInput(action, false); };
-        el.addEventListener("pointerdown", start);
-        el.addEventListener("pointerup", end);
-        el.addEventListener("pointerleave", end);
-        el.addEventListener("pointercancel", end);
+      // Mobile Touch Controls (multi-touch safe + smooth thumb-slide D-pad)
+      const touchControls = document.getElementById("touch-controls");
+      const touchDpad = document.getElementById("touch-dpad");
+      const btnLeft = document.getElementById("touch-left");
+      const btnRight = document.getElementById("touch-right");
+      const btnJump = document.getElementById("touch-jump");
+
+      let dpadPointerId = null;
+      const jumpPointerIds = new Set();
+
+      function setDpadDir(dir) {
+        const isLeft = dir === "left";
+        const isRight = dir === "right";
+        game.setVirtualInput("left", isLeft);
+        game.setVirtualInput("right", isRight);
+        btnLeft.classList.toggle("is-pressed", isLeft);
+        btnRight.classList.toggle("is-pressed", isRight);
       }
-      bindTouch("touch-left", "left");
-      bindTouch("touch-right", "right");
-      bindTouch("touch-jump", "jump");
+
+      function resolveDpadDirection(clientX) {
+        const leftRect = btnLeft.getBoundingClientRect();
+        const rightRect = btnRight.getBoundingClientRect();
+        const midX = (leftRect.right + rightRect.left) / 2;
+        return clientX < midX ? "left" : "right";
+      }
+
+      function releaseAllTouchInputs() {
+        dpadPointerId = null;
+        jumpPointerIds.clear();
+        setDpadDir(null);
+        game.setVirtualInput("jump", false);
+        btnJump.classList.remove("is-pressed");
+      }
+
+      touchDpad.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        dpadPointerId = e.pointerId;
+        if (touchDpad.setPointerCapture) {
+          try { touchDpad.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        setDpadDir(resolveDpadDirection(e.clientX));
+      });
+
+      touchDpad.addEventListener("pointermove", (e) => {
+        if (e.pointerId !== dpadPointerId) return;
+        e.preventDefault();
+        setDpadDir(resolveDpadDirection(e.clientX));
+      });
+
+      const endDpad = (e) => {
+        if (e.pointerId !== dpadPointerId) return;
+        e.preventDefault();
+        dpadPointerId = null;
+        setDpadDir(null);
+      };
+      touchDpad.addEventListener("pointerup", endDpad);
+      touchDpad.addEventListener("pointercancel", endDpad);
+      touchDpad.addEventListener("lostpointercapture", endDpad);
+
+      btnJump.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        jumpPointerIds.add(e.pointerId);
+        if (btnJump.setPointerCapture) {
+          try { btnJump.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        game.setVirtualInput("jump", true);
+        btnJump.classList.add("is-pressed");
+      });
+
+      const endJump = (e) => {
+        if (!jumpPointerIds.has(e.pointerId)) return;
+        e.preventDefault();
+        jumpPointerIds.delete(e.pointerId);
+        if (jumpPointerIds.size === 0) {
+          game.setVirtualInput("jump", false);
+          btnJump.classList.remove("is-pressed");
+        }
+      };
+      btnJump.addEventListener("pointerup", endJump);
+      btnJump.addEventListener("pointercancel", endJump);
+      btnJump.addEventListener("lostpointercapture", endJump);
+
+      // Global fallback so lifting a finger outside buttons never leaves input stuck
+      window.addEventListener("pointerup", (e) => {
+        endDpad(e);
+        endJump(e);
+      });
+      window.addEventListener("pointercancel", (e) => {
+        endDpad(e);
+        endJump(e);
+      });
+
+      // Prevent long-press menus / accidental selection on controls & canvas
+      touchControls.addEventListener("contextmenu", (e) => e.preventDefault());
+      canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+      window.addEventListener("blur", releaseAllTouchInputs);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) releaseAllTouchInputs();
+      });
     })();
   </script>
 </body>

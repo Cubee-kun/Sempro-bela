@@ -32,26 +32,47 @@ class GameAudio {
 
   _preloadCustomAudio() {
     if (this.config.bgmPath) {
-      this._tryLoadAudio(this.config.bgmPath, (el) => {
-        this._attachBgmElement(el);
-        if (this.started && this.mode === "bgm" && !this.muted) {
-          this._switchToCustomBgm(true);
+      const el = new Audio();
+      el.preload = "auto";
+      el.src = this.config.bgmPath;
+      this._attachBgmElement(el);
+      el.addEventListener("loadedmetadata", () => {
+        if (this.bgmEl === el && !this.started) {
+          this._seekBgmToStart();
+        }
+      }, { once: true });
+      el.addEventListener("error", () => {
+        if (this.bgmEl === el) {
+          this.hasCustomBgm = false;
+          if (this.started && this.mode === "bgm" && !this.muted && this.activeMusicSource !== "chiptune") {
+            this._startChiptune("bgm");
+          }
         }
       });
     }
     if (this.config.victoryPath) {
-      this._tryLoadAudio(this.config.victoryPath, (el) => {
-        this.victoryEl = el;
-        this.hasCustomVictory = true;
-        this.victoryEl.loop = false;
-        this.victoryEl.volume = this.config.bgmVolume ?? 0.45;
-        this._seekTo(this.victoryEl, this.config.victoryStartTime);
-        this.victoryEl.addEventListener("ended", () => {
-          if (this.mode === "victory" && !this.muted) {
-            this._seekTo(this.victoryEl, this.config.victoryStartTime);
-            this.victoryEl.play().catch(() => {});
-          }
-        });
+      const el = new Audio();
+      el.preload = "auto";
+      el.src = this.config.victoryPath;
+      this.victoryEl = el;
+      this.hasCustomVictory = true;
+      this.victoryEl.loop = false;
+      this.victoryEl.volume = this.config.bgmVolume ?? 0.45;
+      el.addEventListener("loadedmetadata", () => {
+        if (this.victoryEl === el && this.mode !== "victory") {
+          this._seekVictoryToStart();
+        }
+      }, { once: true });
+      el.addEventListener("ended", () => {
+        if (this.mode === "victory" && !this.muted) {
+          this._seekTo(this.victoryEl, this.config.victoryStartTime);
+          this.victoryEl.play().catch(() => {});
+        }
+      });
+      el.addEventListener("error", () => {
+        if (this.victoryEl === el) {
+          this.hasCustomVictory = false;
+        }
       });
     }
   }
@@ -74,14 +95,21 @@ class GameAudio {
     if (!el) return;
     const start = Number(startSec);
     const target = Number.isFinite(start) && start > 0 ? start : 0;
-    try {
-      if (Number.isFinite(el.duration) && el.duration > 0) {
-        el.currentTime = Math.min(target, Math.max(0, el.duration - 1));
-      } else {
-        el.currentTime = target;
+    const applySeek = () => {
+      try {
+        if (Number.isFinite(el.duration) && el.duration > 0) {
+          el.currentTime = Math.min(target, Math.max(0, el.duration - 1));
+        } else {
+          el.currentTime = target;
+        }
+      } catch (_) {
+        // Ignore seek errors before metadata is ready
       }
-    } catch (_) {
-      // Ignore seek errors before metadata is ready
+    };
+    if (el.readyState >= 1) {
+      applySeek();
+    } else {
+      el.addEventListener("loadedmetadata", applySeek, { once: true });
     }
   }
 
@@ -140,6 +168,26 @@ class GameAudio {
     if (this.victoryEl) {
       this.victoryEl.pause();
       this._seekVictoryToStart();
+      // Prime victory audio on first user gesture so iOS Safari allows later playback
+      if (!this._victoryPrimed) {
+        this._victoryPrimed = true;
+        const prevVol = this.victoryEl.volume;
+        this.victoryEl.volume = 0;
+        const p = this.victoryEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            this.victoryEl.volume = prevVol;
+            if (this.mode !== "victory") {
+              this.victoryEl.pause();
+              this._seekVictoryToStart();
+            }
+          }).catch(() => {
+            this.victoryEl.volume = prevVol;
+          });
+        } else {
+          this.victoryEl.volume = prevVol;
+        }
+      }
     }
     if (this.muted) return;
 

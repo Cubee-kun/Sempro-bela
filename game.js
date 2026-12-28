@@ -453,6 +453,13 @@ class SemproGame {
         this.keys.jump = false;
       }
     });
+
+    window.addEventListener("blur", () => {
+      this.keys.left = false;
+      this.keys.right = false;
+      this.keys.jump = false;
+      this.jumpHeld = false;
+    });
   }
 
   setVirtualInput(action, pressed) {
