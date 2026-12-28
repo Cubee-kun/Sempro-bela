@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Bela Amelia Nuralfiani — Good Luck Sempro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ivory: #f9fbfd;
+      --bg-sky: #eef6fc;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --ink: #0f1c2e;
+      --ink-soft: #4c5f75;
+      --ink-muted: #7c8fa6;
+      --accent: #0f5c8e;
+      --accent-mid: #2882ba;
+      --accent-soft: #e6f2fa;
+      --champagne: #c5a46d;
+      --champagne-soft: rgba(197, 164, 109, 0.22);
+      --border-subtle: rgba(15, 92, 142, 0.11);
+      --shadow-soft: 0 20px 50px rgba(15, 28, 46, 0.06);
+      --shadow-elevated: 0 28px 70px rgba(15, 28, 46, 0.10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(186, 230, 253, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 88% 24%, rgba(224, 242, 254, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 50% 78%, rgba(246, 236, 217, 0.35) 0%, transparent 50%),
+        linear-gradient(180deg, #f1f8fe 0%, #f8fbfe 42%, #ffffff 100%);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hairline top scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-mid), var(--champagne));
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Floating refined top navigation */
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 30px rgba(15, 28, 46, 0.06);
+    }
+
+    .topbar-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar-nav a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Ambient floating subtle light orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.45;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: #bae6fd;
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 320px;
+      height: 320px;
+      background: #f5e6cc;
+      bottom: 8%;
+      right: -90px;
+    }
+
+    /* Section Shell */
+    section {
+      min-height: 100vh;
+      padding: 120px 24px 96px;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Editorial Chapter Eyebrow */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 6px 20px rgba(15, 28, 46, 0.04);
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--champagne);
+    }
+
+    /* Editorial Typography */
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6.2vw, 4.5rem);
+      line-height: 1.08;
+      margin-bottom: 20px;
+      max-width: 780px;
+    }
+
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 52px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+      margin: 0 auto 22px;
+    }
+
+    p.subtitle {
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 38px;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+    }
+
+    /* Premium Buttons */
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f1c2e 0%, #154b73 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(15, 28, 46, 0.18);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.6s ease;
+    }
+
+    .btn-primary:hover::after {
+      transform: translateX(120%);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(15, 28, 46, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border-color: rgba(15, 92, 142, 0.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(15, 28, 46, 0.04);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: var(--champagne);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(15, 28, 46, 0.08);
+    }
+
+    /* Section 1: Hero Check-in */
+    .hero-recipient {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    #checkin-response {
+      margin-top: 30px;
+      max-width: 520px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(197, 164, 109, 0.35);
+      box-shadow: var(--shadow-soft);
+      display: none;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      margin-top: 32px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: softFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Section 2: Luxury Turntable / Vinyl Player */
+    .player-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 44px 36px 38px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border-subtle);
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+    }
+
+    .turntable-stage {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      margin: 0 auto 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vinyl {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        conic-gradient(
+          from 45deg,
+          #101827 0deg,
+          #253247 55deg,
+          #0c121e 120deg,
+          #243044 210deg,
+          #0d1421 290deg,
+          #101827 360deg
+        );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow:
+        0 18px 40px rgba(15, 28, 46, 0.22),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+      position: relative;
+      animation: spin 8s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl.playing {
+      animation-play-state: running;
+    }
+
+    .vinyl-label {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e0f2fe, #7cc4ed 75%, #2882ba 100%);
+      border: 2.5px solid var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .vinyl-label::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: inset 0 1px 3px rgba(15, 28, 46, 0.35);
+    }
+
+    /* Animated Tonearm */
+    .tonearm {
+      position: absolute;
+      top: 12px;
+      right: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e5d2ad, var(--champagne));
+      box-shadow: 0 4px 10px rgba(15, 28, 46, 0.18);
+      transform-origin: center center;
+      transform: rotate(0deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 6.5px;
+      width: 3px;
+      height: 92px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #d7be8f, #8f7447);
+      transform-origin: top center;
+      transform: rotate(12deg);
+    }
+
+    .tonearm.playing {
+      transform: rotate(22deg);
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .track-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .track-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+
+    .audio-progress-wrap {
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .audio-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 92, 142, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .audio-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--champagne));
+      transition: width 0.15s linear;
+    }
+
+    .audio-time-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .audio-status-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      min-height: 18px;
+    }
+
+    /* Section 3: Editorial Polaroid Gallery (8 Photos) */
+    .gallery-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 34px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gallery-meta strong {
+      color: var(--accent);
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+      width: 100%;
+    }
+
+    .polaroid-container {
+      perspective: 1200px;
+      height: 330px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-container:nth-child(4n+1) { transform: rotate(-1.2deg); }
+    .polaroid-container:nth-child(4n+2) { transform: rotate(0.9deg) translateY(8px); }
+    .polaroid-container:nth-child(4n+3) { transform: rotate(-0.7deg); }
+    .polaroid-container:nth-child(4n+4) { transform: rotate(1.3deg) translateY(6px); }
+
+    .polaroid-container:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.015);
+      z-index: 4;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .polaroid-container.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-front, .polaroid-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow:
+        0 16px 34px rgba(15, 28, 46, 0.08),
+        0 2px 6px rgba(15, 28, 46, 0.04);
+      border: 1px solid rgba(15, 28, 46, 0.06);
+    }
+
+    .polaroid-front {
+      padding: 12px 12px 54px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      flex: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-sky);
+      position: relative;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-container:hover .polaroid-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .polaroid-footer {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.42rem;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .polaroid-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--champagne);
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 22px;
+      background:
+        radial-gradient(circle at top right, rgba(224, 242, 254, 0.55), transparent 60%),
+        #fcfdff;
+      border: 1px solid rgba(197, 164, 109, 0.38);
+    }
+
+    .polaroid-quote-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.6rem;
+      line-height: 0.6;
+      color: var(--champagne);
+      margin-bottom: 12px;
+    }
+
+    .polaroid-back p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      font-weight: 500;
+      line-height: 1.68;
+    }
+
+    .polaroid-back-line {
+      width: 28px;
+      height: 1px;
+      background: var(--champagne);
+      margin: 16px 0 10px;
+      opacity: 0.65;
+    }
+
+    .polaroid-back span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Section 4: Grand Play Game Invitation */
+    .game-portal-card {
+      background:
+        radial-gradient(circle at top center, rgba(224, 242, 254, 0.65), transparent 65%),
+        rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: 32px;
+      padding: 54px 42px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      outline: 1px solid rgba(197, 164, 109, 0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-portal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+    }
+
+    .portal-emblem {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0f8ff, #ffffff);
+      border: 1px solid rgba(197, 164, 109, 0.45);
+      box-shadow: 0 10px 26px rgba(15, 92, 142, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .game-portal-card h2 {
+      margin-bottom: 12px;
+    }
+
+    .game-portal-card .subtitle {
+      margin: 0 auto 28px;
+      font-size: 0.96rem;
+    }
+
+    .portal-highlights {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    .portal-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(240, 248, 255, 0.9);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-play-game {
+      padding: 17px 42px;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Refined Footer */
+    footer {
+      text-align: center;
+      padding: 40px 24px 48px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(15, 92, 142, 0.08);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    footer strong {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 620px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 9px 18px;
+        gap: 14px;
+        max-width: calc(100vw - 24px);
+      }
+      .topbar-brand {
+        display: none;
+      }
+      .topbar-nav {
+        gap: 14px;
+      }
+      .topbar-nav a {
+        font-size: 0.7rem;
+      }
+      section {
+        padding: 104px 18px 72px;
+      }
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 310px;
+        gap: 24px;
+      }
+      .polaroid-container {
+        height: 350px;
+      }
+      .player-card,
+      .game-portal-card {
+        padding: 36px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- FLOATING MINIMALIST NAVIGATION -->
+  <header class="topbar" aria-label="Navigasi halaman">
+    <div class="topbar-brand">Bela &middot; Sempro</div>
+    <nav class="topbar-nav">
+      <a href="#checkin">Check-in</a>
+      <a href="#audio">Audio</a>
+      <a href="#gallery">Memories</a>
+      <a href="#play-game">Play Game</a>
+    </nav>
+  </header>
+
+  <!-- BAGIAN 1: HERO CHECK-IN -->
+  <section id="checkin">
+    <div class="reveal">
+      <div class="eyebrow">Sky &amp; Ivory Edition &middot; Special for Today</div>
+      <div class="hero-recipient">Untuk Bela Amelia Nuralfiani</div>
+      <h1>Udah siap buat <em>sempro</em> belum?</h1>
+      <div class="divider"></div>
+      <p class="subtitle">Nggak usah buru-buru. Tarik napas dulu pelan-pelan, lalu pilih salah satu tombol di bawah ini.</p>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="jawabCheckin('siap')">Udah siap dong</button>
+        <button class="btn btn-secondary" onclick="jawabCheckin('dikit')">Dikit lagi / deg-degan</button>
+      </div>
+
+      <div id="checkin-response"></div>
+      <a href="#audio" class="scroll-hint" id="scroll-next">
+        Scroll ke bawah pelan-pelan
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- BAGIAN 2: VINYL / AUDIO PLAYER -->
+  <section id="audio">
+    <div class="reveal" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <div class="eyebrow">Babak 02 &middot; Soundtrack</div>
+      <h2>Putar Ini <em>Sambil Scroll</em></h2>
+      <div class="divider"></div>
+      <p class="subtitle">Biar suasananya makin tenang dan hangat, tekan play dulu sebelum membuka lembaran foto di bawah.</p>
+
+      <div class="player-card">
+        <div class="turntable-stage">
+          <div class="vinyl" id="vinyl-disc">
+            <div class="vinyl-label"></div>
+          </div>
+          <div class="tonearm" id="tonearm"></div>
+        </div>
+
+        <div class="track-title">Catatan Kecil Sebelum Sidang</div>
+        <div class="track-sub">Dari aku buat Bela Amelia Nuralfiani</div>
+
+        <div class="audio-progress-wrap">
+          <div class="audio-bar" id="audio-bar">
+            <div class="audio-bar-fill" id="audio-bar-fill"></div>
+          </div>
+          <div class="audio-time-row">
+            <span id="time-current">0:00</span>
+            <span id="time-duration">3:15</span>
+          </div>
+        </div>
+
+        <!-- Prioritas rekaman suara; otomatis fallback ke assets/music/bgm.mp3 jika rekaman belum ditaruh -->
+        <audio id="voice-note" loop preload="metadata">
+          <source src="assets/music/rekaman-suara.mp3" type="audio/mpeg">
+          <source src="rekaman-suara.mp3" type="audio/mpeg">
+          <source src="assets/music/bgm.mp3" type="audio/mpeg">
+        </audio>
+
+        <button class="btn btn-primary" id="play-btn" onclick="toggleAudio()">
+          <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="play-label">Play Audio</span>
+        </button>
+
+        <div class="audio-status-note" id="audio-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN 3: GALERI POLAROID (8 FOTO) -->
+  <section id="gallery">
+    <div class="reveal" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+      <div class="eyebrow">Babak 03 &middot; Kenangan</div>
+      <h2>Beberapa Hal yang <em>Bikin Bangga</em></h2>
+      <div class="divider"></div>
+      <p class="subtitle">Sentuh atau klik tiap fotonya untuk membaca catatan kecil yang tersimpan di baliknya.</p>
+
+      <div class="gallery-meta">
+        <span>Catatan terbaca:</span>
+        <strong id="flipped-counter">0 / 8</strong>
+      </div>
+
+      <div class="polaroid-grid">
+        <!-- FOTO 1 -->
+        <div class="polaroid-container" data-card="1" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto1.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/e0f2fe/0f5c8e?text=Foto+1'" alt="Foto 1">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Awal mulai</div>
+                <span class="polaroid-num">01</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Inget nggak pas kamu masih bingung banget nentuin judul? Sekarang udah sampai tahap sempro aja keren banget.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 2 -->
+        <div class="polaroid-container" data-card="2" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto2.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/eef6fc/0f5c8e?text=Foto+2'" alt="Foto 2">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Teman nugas</div>
+                <span class="polaroid-num">02</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Makasih udah selalu kuat ngerjain revisi meskipun kadang capeknya nggak kebayang.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 3 -->
+        <div class="polaroid-container" data-card="3" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto3.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/e0f2fe/0f5c8e?text=Foto+3'" alt="Foto 3">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Favoritku</div>
+                <span class="polaroid-num">03</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Kalau lagi gugup di depan penguji nanti, anggap aja lagi ngobrol santai kayak biasa.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 4 -->
+        <div class="polaroid-container" data-card="4" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto4.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/eef6fc/0f5c8e?text=Foto+4'" alt="Foto 4">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Rehat sebentar</div>
+                <span class="polaroid-num">04</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Apapun pertanyaannya nanti, kamu yang paling paham sama isi proposalmu sendiri. Jadi santai aja.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 5 -->
+        <div class="polaroid-container" data-card="5" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto5.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/e0f2fe/0f5c8e?text=Foto+5'" alt="Foto 5">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Langit &amp; kopi</div>
+                <span class="polaroid-num">05</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Beres ini kita cari tempat yang tenang buat istirahat. Nggak ada bahas Bab 1–3 lagi seharian.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 6 -->
+        <div class="polaroid-container" data-card="6" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto6.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/eef6fc/0f5c8e?text=Foto+6'" alt="Foto 6">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Random moment</div>
+                <span class="polaroid-num">06</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Nggak perlu sempurna kok. Yang penting selesai, lancar, dan kamu bisa lega setelahnya.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 7 -->
+        <div class="polaroid-container" data-card="7" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto7.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/e0f2fe/0f5c8e?text=Foto+7'" alt="Foto 7">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">Semangat terus</div>
+                <span class="polaroid-num">07</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Aku selalu bangga sama usahamu, bahkan di hari-hari yang kamu rasa berat banget.</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOTO 8 -->
+        <div class="polaroid-container" data-card="8" onclick="toggleCard(this)">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <div class="polaroid-img-wrap">
+                <img src="assets/photos/foto8.webp" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/400x400/eef6fc/0f5c8e?text=Foto+8'" alt="Foto 8">
+              </div>
+              <div class="polaroid-footer">
+                <div class="polaroid-caption">See you after!</div>
+                <span class="polaroid-num">08</span>
+              </div>
+            </div>
+            <div class="polaroid-back">
+              <div class="polaroid-quote-mark">&ldquo;</div>
+              <p>Habis baca ini, tinggal pencet tombol Play Game di bawah ya. Ada kejutan spesial di akhir game buat kamu!</p>
+              <div class="polaroid-back-line"></div>
+              <span>Klik untuk kembali</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAGIAN 4: PLAY GAME INVITATION -->
+  <section id="play-game">
+    <div class="reveal" style="width: 100%; display: flex; justify-content: center;">
+      <div class="game-portal-card">
+        <div class="eyebrow">Babak 04 &middot; Interactive Journey</div>
+        <div class="portal-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/>
+            <line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/>
+            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+          </svg>
+        </div>
+
+        <h2>Petualangan Menuju <em>Sempro</em></h2>
+        <div class="divider"></div>
+        <p class="subtitle">
+          Satu kejutan terakhir sebelum sidang—mainkan perjalanan singkat skripsimu dari awal mencari judul hingga panggung Sempro, dan buka hadiah di akhirnya.
+        </p>
+
+        <div class="portal-highlights">
+          <span class="portal-pill">5 Quest Kenangan</span>
+          <span class="portal-pill">Soundtrack Spesial</span>
+          <span class="portal-pill">Ucapan &amp; Voucher Hadiah</span>
+        </div>
+
+        <a href="game.html" class="btn btn-primary btn-play-game" id="play-game-btn" onclick="mulaiGame()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Play Game
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dibuat khusus dengan penuh rasa bangga untuk <strong>Bela Amelia Nuralfiani</strong> &middot; Good luck Sempro!
+  </footer>
+
+  <script>
+    // Top scroll progress bar
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+
+    // Smooth scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Logic Bagian 1: Check-in
+    function jawabCheckin(status) {
+      const res = document.getElementById('checkin-response');
+      const hint = document.getElementById('scroll-next');
+      res.style.display = 'block';
+      hint.style.display = 'inline-flex';
+
+      if (status === 'siap') {
+        res.innerText = 'Mantap. Gas aja, nanti kabari kalau udah beres. Scroll ke bawah pelan-pelan dulu ya sebelum mulai.';
+      } else {
+        res.innerText = 'Nggak apa-apa, wajar kok. Tarik napas dulu, kamu udah ngerjain ini jauh lebih baik dari yang kamu kira.';
+      }
+    }
+
+    // Logic Bagian 2: Luxury Turntable Audio Player
+    const audio = document.getElementById('voice-note');
+    const vinyl = document.getElementById('vinyl-disc');
+    const tonearm = document.getElementById('tonearm');
+    const playLabel = document.getElementById('play-label');
+    const playIcon = document.getElementById('play-icon');
+    const audioBar = document.getElementById('audio-bar');
+    const audioBarFill = document.getElementById('audio-bar-fill');
+    const timeCurrent = document.getElementById('time-current');
+    const timeDuration = document.getElementById('time-duration');
+    const audioStatus = document.getElementById('audio-status');
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      timeDuration.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        audioBarFill.style.width = pct + '%';
+        timeCurrent.textContent = formatTime(audio.currentTime);
+      }
+    });
+
+    audioBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = audioBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    function setPlayUI(playing) {
+      isPlaying = playing;
+      vinyl.classList.toggle('playing', playing);
+      tonearm.classList.toggle('playing', playing);
+      playLabel.textContent = playing ? 'Pause Audio' : 'Play Audio';
+      playIcon.innerHTML = playing
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<polygon points="6 4 20 12 6 20 6 4"/>';
+    }
+
+    function toggleAudio() {
+      audioStatus.textContent = '';
+      if (isPlaying) {
+        audio.pause();
+        setPlayUI(false);
+      } else {
+        audio.play().then(() => {
+          setPlayUI(true);
+        }).catch(() => {
+          setPlayUI(false);
+          audioStatus.textContent = 'File audio belum ditemukan. Taruh rekaman-suara.mp3 atau bgm.mp3 di folder assets/music/.';
+        });
+      }
+    }
+
+    // Logic Bagian 3: Polaroid Flip Counter
+    const openedCards = new Set();
+    const flippedCounter = document.getElementById('flipped-counter');
+    function toggleCard(el) {
+      el.classList.toggle('flipped');
+      if (el.classList.contains('flipped')) {
+        openedCards.add(el.dataset.card);
+        flippedCounter.textContent = openedCards.size + ' / 8';
+      }
+    }
+
+    // Logic Bagian 4: Masuk ke Game 2D
+    function mulaiGame() {
+      if (isPlaying) {
+        audio.pause();
+        setPlayUI(false);
+      }
+    }
+  </script>
+</body>
+</html>

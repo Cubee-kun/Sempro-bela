@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Menuju Sempro — Bela Amelia Nuralfiani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- VIEW 1: 2D PLATFORMER GAME -->
+  <div class="game-view" id="game-view">
+    <main class="game-shell">
+      <div class="game-stage">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+
+        <!-- TOP HUD -->
+        <div class="hud hidden" id="hud">
+          <div class="hud-quest">
+            <div class="hud-quest-title" id="hud-quest-title">Quest 1: Mencari Judul & ACC</div>
+            <div class="hud-quest-obj" id="hud-quest-obj">Kumpulkan Ide Judul & buka Peti Kenangan 1</div>
+          </div>
+
+          <div class="hud-journey" id="hud-journey" title="Klik nomor untuk loncat ke babak">
+            <button class="journey-dot active" data-zone="1" title="Quest 1: Cari Judul">1</button>
+            <button class="journey-dot" data-zone="2" title="Quest 2: Bab 1-3">2</button>
+            <button class="journey-dot" data-zone="3" title="Quest 3: Revisi">3</button>
+            <button class="journey-dot" data-zone="4" title="Quest 4: H-1 Sempro">4</button>
+            <button class="journey-dot" data-zone="5" title="Quest 5: Hari H Sempro!">🎓</button>
+          </div>
+
+          <div class="hud-actions">
+            <div class="hud-pill" id="hud-score">⭐ 0</div>
+            <button class="hud-pill" id="btn-album">📸 Album (<span id="hud-album-count">0</span>/5)</button>
+            <button class="hud-pill" id="btn-mute">🔊 Musik</button>
+          </div>
+        </div>
+
+        <!-- START SCREEN OVERLAY -->
+        <div class="overlay" id="overlay-title">
+          <div class="title-card">
+            <div class="badge-ribbon">✨ Game 2D Spesial Sempro ✨</div>
+            <h1 id="title-heading">Petualangan Menuju Sempro</h1>
+            <div class="title-name-highlight" id="title-fullname">Untuk Bela Amelia Nuralfiani 💙</div>
+            <p class="title-desc">
+              Ayo temani Bela melewati perjalanan skripsian dari awal cari judul, begadang Bab 1–3, badai revisi, sampai akhirnya berdiri di panggung Sempro! Kumpulkan foto kenangan di setiap quest &amp; sentuh bendera Sempro untuk membuka halaman kejutan.
+            </p>
+            <div class="controls-chip">
+              <span>⬅ ➡ / A D : Jalan</span>
+              <span>Spasi / W / ⬆ : Lompat (Bisa 2x!)</span>
+              <span>🐾 Injak rintangan dari atas!</span>
+            </div>
+            <button class="btn btn-primary" id="btn-start">▶ Mulai Petualangan Bela</button>
+            <div>
+              <button class="setup-link-btn" id="btn-open-setup">⚙️ Preview Foto &amp; Lagu Sendiri</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUEST PHOTO UNLOCKED OVERLAY -->
+        <div class="overlay hidden" id="overlay-quest">
+          <div class="quest-modal">
+            <div class="polaroid-frame">
+              <div class="polaroid-photo-wrap">
+                <img id="quest-photo-img" alt="Foto Kenangan Quest" />
+              </div>
+              <div class="polaroid-caption" id="quest-photo-caption">Kenangan Quest</div>
+            </div>
+
+            <div class="quest-info-col">
+              <div class="quest-badge" id="quest-modal-badge">Quest Selesai! ✨</div>
+              <h2 id="quest-modal-title">Quest 1: Mencari Judul</h2>
+              <p id="quest-modal-msg">Catatan manis untuk Bela.</p>
+              <button class="btn btn-primary" id="btn-quest-continue">Lanjut Petualangan ➔</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ALBUM KENANGAN OVERLAY -->
+        <div class="overlay hidden" id="overlay-album">
+          <div class="album-modal">
+            <div class="modal-header">
+              <h2>📸 Album Kenangan Perjalanan Skripsi Bela</h2>
+              <button class="icon-close" id="btn-close-album">✕</button>
+            </div>
+            <div class="album-grid" id="album-grid"></div>
+          </div>
+        </div>
+
+        <!-- SETUP / QUICK PREVIEW CUSTOMIZER OVERLAY -->
+        <div class="overlay hidden" id="overlay-setup">
+          <div class="setup-modal">
+            <div class="modal-header">
+              <h2>⚙️ Atur / Preview Foto &amp; Lagu</h2>
+              <button class="icon-close" id="btn-close-setup">✕</button>
+            </div>
+            <div class="setup-note">
+              <strong>Tips Permanen:</strong> Untuk menyimpan permanen, taruh foto di folder <code>assets/photos/</code> (<code>quest1.webp</code> – <code>quest5.webp</code> &amp; <code>final.webp</code>) dan lagu MP3 di <code>assets/music/bgm.mp3</code> &amp; <code>victory.mp3</code>.<br>
+              Atau pilih langsung di bawah ini untuk uji coba di browser sekarang!
+            </div>
+            <div class="setup-grid">
+              <div class="setup-field">
+                <label>🎵 Lagu Latar (MP3/WAV)</label>
+                <input type="file" accept="audio/*" id="upload-bgm" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Akhir (Selamat Sempro)</label>
+                <input type="file" accept="image/*" id="upload-final" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Quest 1 (Cari Judul)</label>
+                <input type="file" accept="image/*" data-quest-upload="0" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Quest 2 (Bab 1–3)</label>
+                <input type="file" accept="image/*" data-quest-upload="1" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Quest 3 (Revisi)</label>
+                <input type="file" accept="image/*" data-quest-upload="2" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Quest 4 (H-1 Sempro)</label>
+                <input type="file" accept="image/*" data-quest-upload="3" />
+              </div>
+              <div class="setup-field">
+                <label>📸 Foto Quest 5 (Hari H Sempro)</label>
+                <input type="file" accept="image/*" data-quest-upload="4" />
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <button class="btn btn-primary" id="btn-done-setup">Simpan &amp; Kembali</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ON-SCREEN MOBILE CONTROLS -->
+      <div class="touch-controls" id="touch-controls">
+        <div class="touch-group">
+          <button class="touch-btn" id="touch-left" aria-label="Kiri">◀</button>
+          <button class="touch-btn" id="touch-right" aria-label="Kanan">▶</button>
+        </div>
+        <button class="touch-btn jump-btn" id="touch-jump" aria-label="Lompat">LOMPAT ⬆</button>
+      </div>
+    </main>
+
+    <div class="footer-hint">
+      Dibuat spesial dengan penuh semangat &amp; rasa bangga untuk Bela Amelia Nuralfiani 💙 •
+      <a href="index.html" style="color: #0284c7; text-decoration: underline;">← Kembali ke Halaman Awal</a>
+    </div>
+  </div>
+
+  <!-- VIEW 2: FULL NEXT PAGE AFTER GAME CLOSES (SELAMAT SEMPRO!) -->
+  <section class="ending-page hidden" id="ending-page">
+    <div class="confetti-layer" id="confetti-layer"></div>
+    <button class="ending-floating-music" id="btn-ending-mute">🔊 Musik</button>
+
+    <div class="ending-container">
+      <!-- HERO + FINAL POLAROID + LETTER -->
+      <div class="ending-hero">
+        <div class="finale-badge">🎓 PETUALANGAN SELESAI • LULUS SEMPRO! 🎉</div>
+        <h1 id="finale-headline">Selamat Sempro, Bela Amelia Nuralfiani! 🎓💐</h1>
+        <p class="finale-sub" id="finale-subheadline">Satu langkah besar lagi menuju gelar sarjana — kamu hebat banget!</p>
+
+        <div class="finale-body">
+          <div class="polaroid-frame" style="transform: rotate(-1.5deg);">
+            <div class="polaroid-photo-wrap">
+              <img id="finale-photo-img" alt="Foto Spesial Bela" />
+            </div>
+            <div class="polaroid-caption" id="finale-photo-caption">Bela Amelia Nuralfiani 💙</div>
+          </div>
+
+          <div class="finale-letter">
+            <div id="finale-letter-body"></div>
+            <div class="finale-sender" id="finale-sender"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALL 5 QUEST MEMORIES GALLERY -->
+      <div class="ending-memories-card">
+        <h2>📸 Jejak Perjalanan Skripsi Bela</h2>
+        <p class="ending-memories-sub">Semua kenangan dari awal cari judul sampai berdiri di panggung Sempro.</p>
+        <div class="ending-memories-grid" id="ending-memories-grid"></div>
+      </div>
+
+      <!-- POST-SEMPRO VOUCHER GACHA -->
+      <div class="ending-voucher-card">
+        <h2>🎁 Klaim Hadiah Pasca-Sempro</h2>
+        <p>Tekan tombol di bawah untuk buka voucher hadiah yang bisa kamu tagih ke aku habis sidang nanti!</p>
+        <div class="voucher-result" id="voucher-result">Siap-siap ya... ✨</div>
+        <button class="btn btn-gold" id="btn-voucher">🎁 Ambil Voucher Hadiah</button>
+        <div class="voucher-chips" id="voucher-chips"></div>
+      </div>
+
+      <!-- NAVIGATION ACTIONS -->
+      <div class="ending-footer-bar">
+        <button class="btn btn-primary" id="btn-restart">🔄 Main Game Lagi</button>
+        <a href="index.html" class="btn btn-soft" style="text-decoration: none;">🏠 Kembali ke Halaman Awal</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script>
+    (function () {
+      const cfg = window.GAME_CONFIG;
+      const canvas = document.getElementById("game-canvas");
+      const audio = new window.GameAudio(cfg.audio);
+
+      // Runtime photo overrides (from setup preview picker)
+      const runtimePhotos = { quests: {}, final: null };
+
+      function makeFallbackSvg(theme, caption) {
+        const bg1 = theme?.bg1 || "#e0f2fe";
+        const bg2 = theme?.bg2 || "#bae6fd";
+        const accent = theme?.accent || "#0284c7";
+        const icon = theme?.icon || "💙";
+        const label = theme?.label || caption || "Kenangan Bela";
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${bg1}"/>
+                <stop offset="100%" stop-color="${bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="400" fill="url(#g)"/>
+            <circle cx="80" cy="70" r="36" fill="rgba(255,255,255,0.45)"/>
+            <circle cx="330" cy="310" r="55" fill="rgba(255,255,255,0.35)"/>
+            <rect x="30" y="30" width="340" height="340" rx="24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="4" stroke-dasharray="10 8"/>
+            <text x="200" y="185" font-size="86" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+            <text x="200" y="268" font-family="Quicksand, sans-serif" font-size="20" font-weight="700" fill="${accent}" text-anchor="middle">${label}</text>
+            <text x="200" y="304" font-family="Quicksand, sans-serif" font-size="14" font-weight="600" fill="#475569" text-anchor="middle">Taruh foto di assets/photos/ ya!</text>
+          </svg>
+        `;
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function setPhotoWithFallback(imgEl, primarySrc, theme, caption) {
+        const fallback = makeFallbackSvg(theme, caption);
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = fallback;
+        };
+        imgEl.src = primarySrc || fallback;
+      }
+
+      function getQuestPhotoSrc(idx) {
+        return runtimePhotos.quests[idx] || cfg.quests[idx].photo;
+      }
+
+      function getFinalPhotoSrc() {
+        return runtimePhotos.final || cfg.ending.finalPhoto;
+      }
+
+      // DOM Refs
+      const gameView = document.getElementById("game-view");
+      const endingPage = document.getElementById("ending-page");
+      const hud = document.getElementById("hud");
+      const hudTitle = document.getElementById("hud-quest-title");
+      const hudObj = document.getElementById("hud-quest-obj");
+      const hudScore = document.getElementById("hud-score");
+      const hudAlbumCount = document.getElementById("hud-album-count");
+      const journeyDots = Array.from(document.querySelectorAll(".journey-dot"));
+      const btnMute = document.getElementById("btn-mute");
+      const btnEndingMute = document.getElementById("btn-ending-mute");
+
+      const overlayTitle = document.getElementById("overlay-title");
+      const overlayQuest = document.getElementById("overlay-quest");
+      const overlayAlbum = document.getElementById("overlay-album");
+      const overlaySetup = document.getElementById("overlay-setup");
+
+      // Populate initial text from config
+      document.getElementById("title-heading").textContent = cfg.gameTitle;
+      document.getElementById("title-fullname").textContent = `Untuk ${cfg.fullName} 💙`;
+
+      let questModalOpenedAt = 0;
+
+      function openQuestModal(questIndex) {
+        const q = cfg.quests[questIndex];
+        if (!q) return;
+        questModalOpenedAt = performance.now();
+        setPhotoWithFallback(
+          document.getElementById("quest-photo-img"),
+          getQuestPhotoSrc(questIndex),
+          q.placeholderTheme,
+          q.photoCaption
+        );
+        document.getElementById("quest-photo-caption").textContent = q.photoCaption;
+        document.getElementById("quest-modal-badge").textContent = q.badgeText;
+        document.getElementById("quest-modal-title").textContent = q.title;
+        document.getElementById("quest-modal-msg").textContent = q.message;
+        document.getElementById("btn-quest-continue").textContent = "Lanjut Petualangan ➔";
+        overlayQuest.classList.remove("hidden");
+      }
+
+      function spawnConfettiBurst() {
+        const layer = document.getElementById("confetti-layer");
+        layer.innerHTML = "";
+        const colors = ["#38bdf8", "#f472b6", "#facc15", "#4ade80", "#a78bfa", "#fb923c"];
+        for (let i = 0; i < 65; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDuration = (2.8 + Math.random() * 2.4) + "s";
+          piece.style.animationDelay = (Math.random() * 1.4) + "s";
+          piece.style.width = (7 + Math.random() * 6) + "px";
+          piece.style.height = (10 + Math.random() * 8) + "px";
+          layer.appendChild(piece);
+        }
+        setTimeout(() => { layer.innerHTML = ""; }, 6500);
+      }
+
+      function openNextEndingPage() {
+        // Populate Next Page contents
+        document.getElementById("finale-headline").textContent = cfg.ending.headline;
+        document.getElementById("finale-subheadline").textContent = cfg.ending.subheadline;
+        document.getElementById("finale-photo-caption").textContent = cfg.ending.finalPhotoCaption;
+        document.getElementById("finale-sender").textContent = cfg.senderName;
+
+        const letterWrap = document.getElementById("finale-letter-body");
+        letterWrap.innerHTML = "";
+        for (const para of cfg.ending.letter) {
+          const p = document.createElement("p");
+          p.textContent = para;
+          letterWrap.appendChild(p);
+        }
+
+        setPhotoWithFallback(
+          document.getElementById("finale-photo-img"),
+          getFinalPhotoSrc(),
+          { bg1: "#fef3c7", bg2: "#bae6fd", accent: "#0369a1", icon: "🎓💐", label: cfg.fullName },
+          cfg.ending.finalPhotoCaption
+        );
+
+        // Render all 5 quest photos recap
+        const memGrid = document.getElementById("ending-memories-grid");
+        memGrid.innerHTML = "";
+        cfg.quests.forEach((q, idx) => {
+          const card = document.createElement("div");
+          card.className = "ending-memory-polaroid";
+          const img = document.createElement("img");
+          setPhotoWithFallback(img, getQuestPhotoSrc(idx), q.placeholderTheme, q.photoCaption);
+          const cap = document.createElement("div");
+          cap.className = "ending-memory-caption";
+          cap.textContent = q.photoCaption;
+          const stage = document.createElement("div");
+          stage.className = "ending-memory-stage";
+          stage.textContent = q.photoDate || `Quest ${q.id}`;
+          card.appendChild(img);
+          card.appendChild(cap);
+          card.appendChild(stage);
+          memGrid.appendChild(card);
+        });
+
+        // Smoothly close the 2D game view and reveal the full Next Page!
+        gameView.classList.add("closing");
+        setTimeout(() => {
+          gameView.classList.add("hidden");
+          gameView.classList.remove("closing");
+          document.body.classList.add("ending-mode");
+          endingPage.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "instant" });
+          syncMuteButtons();
+          spawnConfettiBurst();
+        }, 420);
+      }
+
+      function renderAlbum() {
+        const grid = document.getElementById("album-grid");
+        grid.innerHTML = "";
+        cfg.quests.forEach((q, idx) => {
+          const unlocked = game.unlockedQuests.has(idx + 1);
+          const card = document.createElement("div");
+          card.className = "album-item" + (unlocked ? "" : " locked");
+          if (unlocked) {
+            const img = document.createElement("img");
+            setPhotoWithFallback(img, getQuestPhotoSrc(idx), q.placeholderTheme, q.photoCaption);
+            const title = document.createElement("div");
+            title.className = "album-item-title";
+            title.textContent = `${q.id}. ${q.shortName}`;
+            card.appendChild(img);
+            card.appendChild(title);
+            card.addEventListener("click", () => {
+              overlayAlbum.classList.add("hidden");
+              openQuestModal(idx);
+            });
+          } else {
+            card.innerHTML = `
+              <div class="album-locked-box">🔒<span style="font-size:0.7rem;margin-top:4px;">Quest ${q.id}</span></div>
+              <div class="album-item-title">${q.shortName}</div>
+            `;
+          }
+          grid.appendChild(card);
+        });
+      }
+
+      function syncMuteButtons() {
+        const label = audio.muted ? "🔇 Muted" : "🔊 Musik";
+        btnMute.textContent = label;
+        btnEndingMute.textContent = label;
+      }
+
+      // Initialize Game Engine
+      const game = new window.SemproGame(canvas, cfg, audio, {
+        onHudUpdate: ({ zone, score, unlockedCount, unlockedSet }) => {
+          const q = cfg.quests[zone - 1];
+          if (q) {
+            hudTitle.textContent = q.title;
+            hudObj.textContent = q.objective;
+          }
+          hudScore.textContent = `⭐ ${score}`;
+          hudAlbumCount.textContent = unlockedCount;
+          journeyDots.forEach((dot) => {
+            const z = Number(dot.dataset.zone);
+            dot.classList.toggle("active", z === zone);
+            dot.classList.toggle("done", unlockedSet.has(z));
+          });
+        },
+        onQuestUnlock: (questIndex) => {
+          openQuestModal(questIndex);
+        },
+        onGameComplete: () => {
+          // Bela walked off the right edge -> close the game & show the full Next Page!
+          openNextEndingPage();
+        }
+      });
+
+      // UI Button Bindings
+      document.getElementById("btn-start").addEventListener("click", () => {
+        overlayTitle.classList.add("hidden");
+        hud.classList.remove("hidden");
+        game.start();
+      });
+
+      document.getElementById("btn-quest-continue").addEventListener("click", () => {
+        overlayQuest.classList.add("hidden");
+        game.resume();
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !overlayQuest.classList.contains("hidden")) {
+          if (performance.now() - questModalOpenedAt > 350) {
+            document.getElementById("btn-quest-continue").click();
+          }
+        }
+      });
+
+      document.getElementById("btn-album").addEventListener("click", () => {
+        game.pause();
+        renderAlbum();
+        overlayAlbum.classList.remove("hidden");
+      });
+
+      document.getElementById("btn-close-album").addEventListener("click", () => {
+        overlayAlbum.classList.add("hidden");
+        if (overlayTitle.classList.contains("hidden")) {
+          game.resume();
+        }
+      });
+
+      btnMute.addEventListener("click", () => {
+        audio.toggleMute();
+        syncMuteButtons();
+      });
+
+      btnEndingMute.addEventListener("click", () => {
+        audio.toggleMute();
+        syncMuteButtons();
+      });
+
+      // Journey quick-warp
+      journeyDots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const z = Number(dot.dataset.zone);
+          if (game.state === "playing") {
+            game.warpToZone(z);
+          }
+        });
+      });
+
+      // Restart game from the Next Page
+      document.getElementById("btn-restart").addEventListener("click", () => {
+        endingPage.classList.add("hidden");
+        document.body.classList.remove("ending-mode");
+        gameView.classList.remove("hidden");
+        hud.classList.remove("hidden");
+        overlayTitle.classList.add("hidden");
+        resetVouchers();
+        game.restart();
+      });
+
+      // Post-Sempro Voucher Gacha
+      let remainingVouchers = [...cfg.ending.vouchers];
+      const voucherBtn = document.getElementById("btn-voucher");
+      const voucherResult = document.getElementById("voucher-result");
+      const voucherChips = document.getElementById("voucher-chips");
+
+      function resetVouchers() {
+        remainingVouchers = [...cfg.ending.vouchers];
+        voucherResult.textContent = "Siap-siap ya... ✨";
+        voucherChips.innerHTML = "";
+        voucherBtn.disabled = false;
+        voucherBtn.textContent = "🎁 Ambil Voucher Hadiah";
+      }
+
+      voucherBtn.addEventListener("click", () => {
+        if (remainingVouchers.length === 0) return;
+        voucherBtn.disabled = true;
+        let spins = 0;
+        const timer = setInterval(() => {
+          const preview = cfg.ending.vouchers[Math.floor(Math.random() * cfg.ending.vouchers.length)];
+          voucherResult.textContent = preview;
+          spins++;
+          if (spins > 10) {
+            clearInterval(timer);
+            const idx = Math.floor(Math.random() * remainingVouchers.length);
+            const picked = remainingVouchers.splice(idx, 1)[0];
+            voucherResult.textContent = picked;
+            audio.playCollect();
+
+            const chip = document.createElement("span");
+            chip.className = "voucher-chip";
+            chip.textContent = "✓ " + picked;
+            voucherChips.appendChild(chip);
+
+            if (remainingVouchers.length === 0) {
+              voucherBtn.textContent = "🎉 Semua Hadiah Sudah Diklaim! (Screenshot ya!)";
+            } else {
+              voucherBtn.disabled = false;
+              voucherBtn.textContent = `🎁 Ambil Lagi (${remainingVouchers.length} tersisa)`;
+            }
+          }
+        }, 65);
+      });
+
+      // Setup / Live Preview Uploader
+      document.getElementById("btn-open-setup").addEventListener("click", () => {
+        overlaySetup.classList.remove("hidden");
+      });
+      document.getElementById("btn-close-setup").addEventListener("click", () => {
+        overlaySetup.classList.add("hidden");
+      });
+      document.getElementById("btn-done-setup").addEventListener("click", () => {
+        overlaySetup.classList.add("hidden");
+      });
+
+      document.getElementById("upload-bgm").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) audio.setCustomBgmFromFile(file);
+      });
+
+      document.getElementById("upload-final").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) runtimePhotos.final = URL.createObjectURL(file);
+      });
+
+      document.querySelectorAll("[data-quest-upload]").forEach((input) => {
+        input.addEventListener("change", (e) => {
+          const idx = Number(input.dataset.questUpload);
+          const file = e.target.files?.[0];
+          if (file) runtimePhotos.quests[idx] = URL.createObjectURL(file);
+        });
+      });
+
+      // Mobile Touch Controls
+      function bindTouch(id, action) {
+        const el = document.getElementById(id);
+        const start = (e) => { e.preventDefault(); game.setVirtualInput(action, true); };
+        const end = (e) => { e.preventDefault(); game.setVirtualInput(action, false); };
+        el.addEventListener("pointerdown", start);
+        el.addEventListener("pointerup", end);
+        el.addEventListener("pointerleave", end);
+        el.addEventListener("pointercancel", end);
+      }
+      bindTouch("touch-left", "left");
+      bindTouch("touch-right", "right");
+      bindTouch("touch-jump", "jump");
+    })();
+  </script>
+</body>
+</html>
